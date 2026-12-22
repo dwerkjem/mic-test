@@ -145,7 +145,8 @@ def record_phase(mics: list[Mic], speak_seconds: float, out_dir: Path,
         print("\r\033[K", end="", flush=True)
         countdown()
 
-        takes, errors = record_all(mics, speak_seconds, take_cue)
+        result = record_all(mics, speak_seconds, make_cue(paced=False))
+        takes, errors = result.audio, result.errors
 
         for mic in mics:
             if mic.name in errors:

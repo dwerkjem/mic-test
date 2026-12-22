@@ -32,7 +32,7 @@ class TestTake:
 
     def test_read_script_is_shown(self, harness):
         harness.run(CLEAN_RUN)
-        for line, _ in config.READ_SCRIPT:
+        for _, line, _ in config.READ_SCRIPT:
             assert line in harness.output
 
     def test_failed_device_is_reported_and_excluded(self, harness):
