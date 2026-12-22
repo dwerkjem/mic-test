@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from mictest import cli, config, devices, session
+from mictest import capture, cli, config, devices, session
 
 RATE = config.RATE
 
@@ -96,7 +96,8 @@ class Harness:
                 errors[mic.name] = "simulated device failure"
             else:
                 takes[mic.name] = synth_take(mic.name, speak_seconds)
-        return takes, errors
+        # The real return type, so the suite notices when the caller and it disagree.
+        return capture.TakeResult(audio=takes, errors=errors, origin=0.0, spans=[])
 
     def run(self, keys: list[str], argv: list[str] | None = None) -> int:
         # Short takes: pure-Python analysis is the bulk of the suite's runtime, and
